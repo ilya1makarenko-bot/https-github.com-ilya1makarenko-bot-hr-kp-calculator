@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Калькулятор HR-услуг</title>
+    <meta
+      name="description"
+      content="Калькулятор стоимости HR-услуг с готовым текстом коммерческого предложения."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">HR-инструмент</p>
+          <h1>Калькулятор коммерческого предложения</h1>
+        </div>
+        <button class="secondary-button" type="button" id="resetButton">Сбросить</button>
+      </header>
+
+      <section class="hero" aria-label="Сценарий работы">
+        <div>
+          <h2>Посчитать стоимость и сразу получить текст КП</h2>
+          <p>
+            Добавь HR-услуги, поправь цены и условия. Итог и текст предложения
+            обновятся автоматически, а данные сохранятся в этом браузере.
+          </p>
+        </div>
+        <div class="hero-total">
+          <span>Итого</span>
+          <strong id="heroTotal">0 ₽</strong>
+        </div>
+      </section>
+
+      <section class="layout" aria-label="Калькулятор и предложение">
+        <form class="panel calculator" id="calculator">
+          <div class="panel-heading">
+            <div>
+              <span class="step">1</span>
+              <h2>Данные предложения</h2>
+            </div>
+            <p>Поля необязательные: можно оставить пустыми и сразу считать.</p>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              Кому
+              <input id="clientName" type="text" placeholder="Например: компания или контакт" />
+            </label>
+            <label>
+              Срок выполнения
+              <input id="timeline" type="text" placeholder="Например: 5 рабочих дней" />
+            </label>
+            <label>
+              КП действительно, дней
+              <input id="validDays" type="number" min="1" value="7" inputmode="numeric" />
+            </label>
+            <label>
+              Предоплата, %
+              <input id="prepayment" type="number" min="0" max="100" value="50" inputmode="decimal" />
+            </label>
+          </div>
+
+          <label class="wide-field">
+            Комментарий
+            <textarea
+              id="note"
+              rows="3"
+              placeholder="Например: формат работы согласуем отдельно"
+            ></textarea>
+          </label>
+
+          <div class="panel-heading services-heading">
+            <div>
+              <span class="step">2</span>
+              <h2>Услуги и цены</h2>
+            </div>
+            <button class="secondary-button" type="button" id="addCustom">Добавить строку</button>
+          </div>
+
+          <div class="quick-services" id="quickServices" aria-label="Готовые HR-позиции"></div>
+          <div class="items" id="items" aria-live="polite"></div>
+
+          <div class="controls">
+            <label>
+              Скидка
+              <div class="inline-control">
+                <input id="discountValue" type="number" min="0" value="0" inputmode="decimal" />
+                <select id="discountType" aria-label="Тип скидки">
+                  <option value="percent">%</option>
+                  <option value="fixed">₽</option>
+                </select>
+              </div>
+            </label>
+          </div>
+        </form>
+
+        <aside class="panel result" aria-label="Итог и текст коммерческого предложения">
+          <div class="panel-heading">
+            <div>
+              <span class="step">3</span>
+              <h2>Готовый результат</h2>
+            </div>
+            <p id="saveStatus">Сохранено в браузере</p>
+          </div>
+
+          <div class="summary">
+            <div>
+              <span>Сумма услуг</span>
+              <strong id="subtotal">0 ₽</strong>
+            </div>
+            <div>
+              <span>Скидка</span>
+              <strong id="discount">0 ₽</strong>
+            </div>
+            <div class="total">
+              <span>Итого к оплате</span>
+              <strong id="total">0 ₽</strong>
+            </div>
+            <div>
+              <span>Предоплата</span>
+              <strong id="prepaymentAmount">0 ₽</strong>
+            </div>
+            <div>
+              <span>Остаток</span>
+              <strong id="remainingAmount">0 ₽</strong>
+            </div>
+          </div>
+
+          <label class="proposal-label" for="proposalText">Текст коммерческого предложения</label>
+          <textarea id="proposalText" rows="16" readonly></textarea>
+
+          <div class="actions">
+            <button class="primary-button" type="button" id="copyProposal">Скопировать КП</button>
+            <a class="telegram-link" href="https://t.me/ElenaKlyavina26" target="_blank" rel="noreferrer">
+              Написать в Telegram
+            </a>
+          </div>
+          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+        </aside>
+      </section>
+    </main>
+
+    <template id="itemTemplate">
+      <article class="item">
+        <label>
+          Услуга
+          <input class="item-name" type="text" />
+        </label>
+        <label>
+          Кол-во
+          <input class="item-qty" type="number" min="1" inputmode="decimal" />
+        </label>
+        <label>
+          Цена, ₽
+          <input class="item-price" type="number" min="0" inputmode="decimal" />
+        </label>
+        <strong class="item-total">0 ₽</strong>
+        <button class="remove-button" type="button" aria-label="Удалить позицию">×</button>
+      </article>
+    </template>
+
+    <script src="logic.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
